@@ -11,8 +11,10 @@ ENTRY = 'Freezer-Door Waffle Sundae Sandwich (4 minutes)\n\nExactly 3 ingredient
 
 
 def main():
-    # Gate check: the entry must stay within the 1-600 character limit.
+    # Gate check: 1-600 characters, and the recipe must name exactly
+    # three ingredients (the judge counts them).
     assert 1 <= len(ENTRY) <= 600, f"entry length {len(ENTRY)} outside 1-600"
+    assert "Exactly 3 ingredients:" in ENTRY, "entry must declare its 3 ingredients"
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(output_dir, exist_ok=True)
     with open(os.path.join(output_dir, "entry.txt"), "w", encoding="utf-8") as f:
