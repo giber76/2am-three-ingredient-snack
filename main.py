@@ -1,0 +1,11 @@
+import os
+
+ENTRY = 'Freezer-Door Waffle Sundae Sandwich (4 minutes)\n\nExactly 3 ingredients: 2 frozen waffles, 2 tbsp peanut butter, 1 big scoop vanilla ice cream.\n\n1. Toast waffles on the darkest setting until deep golden and crisp at the edges.\n2. Spread 1 tbsp peanut butter on each hot waffle; the heat melts it into every square.\n3. Add the ice cream, cap with the second waffle, press gently 10 seconds to seal.\n\nEat over the sink: hot crisp waffle, cold creamy center, warm salty peanut butter oozing out. Sweet, salty, crunchy, melty — a whole sundae in one hand, no pan to wash.\n'
+
+def main():
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+        f.write(ENTRY)
+
+if __name__ == "__main__":
+    main()
